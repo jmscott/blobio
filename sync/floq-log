@@ -1,12 +1,12 @@
 #!/usr/bin/env zsh
 #
 #  Synopsis:
-#	Write $@ as timestamped entry into log/floq-<Dow>.log, and maybe roll
+#	Write (and roll) args $@ as timestamped entry into log/floq-<Dow>.log
 #  Usage:
 #	floq-log "hello, world"
 #	floq-log "good bye, cruel world"
 #  Note:
-#	eventuallly rewrite in clang or merge functionality into floq.
+#	Eventuallly rewrite in clang or merge functionality into floq.
 #
 
 zmodload zsh/system		#  for exclusive lock to roll log file
