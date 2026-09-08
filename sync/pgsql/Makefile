@@ -36,13 +36,17 @@ install: $(SBINs) $(LIBs)
 		$(SBINs)						\
 		$(DIST_ROOT)/sbin
 
-dev-links:
+dev-links dl:
 	test -e etc || ln -s . etc
 	test -e lib || ln -s . lib
 	test -e run || ln -s . run
 	test -e sbin || ln -s . sbin
 	test -e log || ln -s . log
 	test -e spool || ln -s . spool
+	test -e append-xdr || ln -s ../append-xdr .
+	test -e floq-log || ln -s ../floq-log .
+clean-dev-links cl:
+	rm --force etc lib run sbin log spool append-xdr floq-log
 
 distclean:
 	test ! -d $(DIST_ROOT)/lib || (cd $(DIST_ROOT)/lib;  rm -f $(LIBs))
