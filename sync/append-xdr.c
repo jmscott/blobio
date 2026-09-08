@@ -15,6 +15,21 @@
 #include <ctype.h>
 #include <unistd.h>
 
+static char usage[] =
+	"append-xdr "
+	"<log-path> "
+	"<start time> "
+	"<flow-seq> "
+	"<command-name> "
+	"<process-id> "
+	"<exit-class> "
+	"<blob> "
+	"<exit-code> "
+	"<wall_duration_seconds> "
+	"<ruser_seconds> "
+	"<rsys_seconds>"
+;
+
 #include "jmscott/libjmscott.h"
 
 #define	MAX_XDR		JMSCOTT_ATOMIC_WRITE_SIZE
@@ -43,21 +58,6 @@ die(char *msg)
 	jmscott_die(1, msg);
 	/*NOTREACHED*/
 }
-
-static char usage[] =
-	"append-xdr "
-	"<log-path> "
-	"<start time> "
-	"<flow-seq> "
-	"<command-name> "
-	"<process-id> "
-	"<exit-class> "
-	"<blob> "
-	"<exit-code> "
-	"<wall_duration_seconds> "
-	"<ruser_seconds> "
-	"<rsys_seconds>"
-;
 
 static void
 help()
