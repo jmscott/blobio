@@ -1,6 +1,8 @@
 /*
  *  Synopsis:
  *	Does a tuple exist in table brr_discover.
+ *  Usage:
+ *	exists-brr_discover <blob>
  *  Exit Codes:
  *	0	tuple exists
  *	1	tuple does not exist

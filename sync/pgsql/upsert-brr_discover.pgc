@@ -1,6 +1,11 @@
 /*
  *  Synopsis:
  *	Upsert the oldest time of a blob was seen in a brr record.
+ *  Usage:
+ *	BLOB=btc20:999bccb9202427b4771a82b95eacc237cd7e9136
+ *	upsert-brr_discover.pgc $BLOB 188
+ *
+ *	upsert-brr_discover.pgc <udig> <byte-count>
  *  Exit Codes:
  *	0	tuple upserted ok
  *	1	unexpected error
