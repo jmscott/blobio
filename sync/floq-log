@@ -32,7 +32,7 @@ die()
 }
 
 #  Note: lock requires existing log file in run/.
-#	 eventually move "touch locl" to either start up script or a boot
+#	 eventually move "touch lock" to either start up script or a boot
 #	 predicate in etc/*.floq.
 
 touch $LOCK_PATH || die "touch lock failed: $?"
