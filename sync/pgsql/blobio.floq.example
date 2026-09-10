@@ -181,9 +181,30 @@ run xdr_exists_brr_discover(
 	exists_brr_discover$exit_code is not null
 ;
 
+#
+#  log every 100 flows
+#
+#  Note:
+#	no simple way to test when a flow is "done" other than a complex
+#	qualification on command execution status.
+#
 run log_flow_seq("#" || next_brr$flow_seq::string)
   when
   	next_brr$flow_seq % 100 == 0
+;
+
+define command log_flow_count as {
+	path:	"sbin/floq-log",
+	args:	["flow count:", ExpandEnv "${FLOQ_FLOWS} flows"]
+};
+
+run log_flow_count()
+  when
+  	next_brr$flow_seq == 1
+	and
+	ExpandEnv "${FLOQ_FLOWS}" != ""		#  only when defined in env
+	and
+	log_hello$exit_code is not null	#  after hello, world
 ;
 
 run upsert_brr_blob_size(next_brr.blob, next_brr.byte_count)
