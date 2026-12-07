@@ -327,6 +327,11 @@ Billing Model Questions:
 	- duration of storage: per blob or per plan?
 
 Note:
+	- add blake3 algo.  a comment in this yc post says blake3 fast and
+	  best for dedup.
+
+	  	https://news.ycombinator.com/item?id=29742977
+		
 	- consider reordering brr fields to make validating stateless.  in
 	  particular, chat history MUST be scanned after knowing when a udig
 	  can be missing, as in {wrap,roll}==no.
