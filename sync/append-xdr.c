@@ -20,7 +20,7 @@ static char usage[] =
 	"<log-path> "
 	"<start time> "
 	"<flow-seq> "
-	"<command-name> "
+	"<command-tag> "
 	"<process-id> "
 	"<exit-class> "
 	"<blob> "
