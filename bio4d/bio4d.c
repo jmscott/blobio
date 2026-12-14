@@ -2226,6 +2226,7 @@ main(int argc, char **argv, char **env)
 	log_open();
 
 	info("hello, world");
+	info2("pid path", pid_path);
 
 	snprintf(buf, sizeof buf, "logger process id: %u", logger_pid);
 	info(buf);
