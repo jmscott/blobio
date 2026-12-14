@@ -1,9 +1,11 @@
 /*
  *  Synopsis:
- *	Upsert a tuple into table brr_blob_size.
+ *	Upsert a tuple into table postgresql brr_blob_size.
  *  Exit Codes:
  *	0	tuple upserted ok
  *	1	unexpected error
+ *  Usage:
+ *	upsert-brr_blob_size <blob> <size>
  */
 #include <fcntl.h>
 #include <stdlib.h>
