@@ -738,7 +738,8 @@ udig_out(PG_FUNCTION_ARGS)
 /*
  *  Lexically compare two udigs.  Udigs of the same algorithm will compare by
  *  digests.  UDigs with different algorithms will compare by ascii order
- *  of the digest name.  For example, "bc160" < "sha".
+ *  of the digest name, first and then order of the bytes.
+ *  For example, "bc160" < "sha", regardless of the digest.
  */
 static int
 _udig_cmp(unsigned char *a_operand, unsigned char *b_operand)
