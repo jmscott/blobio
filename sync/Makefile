@@ -37,6 +37,7 @@ install: all
 distclean:
 	cd pgsql && $(_MAKE) distclean
 	rm -rf $(DIST_ROOT)/src/sync
+	#  rm -rf {sbin, bin}
 	realpath --relative-to $(DIST_ROOT)/sbin $(SBINs)		|\
 		rm --verbose --force
 	realpath --relative-to $(DIST_ROOT)/lib $(LIBs)			|\
