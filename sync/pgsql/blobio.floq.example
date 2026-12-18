@@ -102,7 +102,7 @@ define tuple blob_request_record as {
 #
 define command next_brr.blob_request_record as {
 	path:	"/opt/local/libexec/gnubin/tail",
-	args:	[ "--lines", "+1", "--follow", "spool/x.brr" ]
+	args:	[ "--lines", "+1", "--follow", "spool/blobio.brr" ]
 };
 
 #  say "hello, world" into log file log/floq-log-Dow, when flow sequence == 1
@@ -177,7 +177,7 @@ run log_seq(next_brr$flow_seq::string)
 
 run log1("good bye, cruel world")
   when
-  	next_brr$flow_seq == 567600
+  	next_brr$flow_seq == 141920
 ;
 
 #
