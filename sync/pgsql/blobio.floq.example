@@ -4,11 +4,6 @@
 #!/usr/bin/env floq server
 
 #
-#  Synopsis:
-#	Commands for both brr_blob_size.floq and brr_discover.floq
-#
-
-#
 #  write debug messages to /dev/tty
 #
 
@@ -102,7 +97,7 @@ define tuple blob_request_record as {
 #
 define command next_brr.blob_request_record as {
 	path:	"/opt/local/libexec/gnubin/tail",
-	args:	[ "--lines", "+1", "--follow", "spool/blobio.brr" ]
+	args:	[ "--lines", "+1", "--follow", "spool/bio4d.brr" ]
 };
 
 #  say "hello, world" into log file log/floq-log-Dow, when flow sequence == 1
