@@ -1,0 +1,71 @@
+#  does a blob discover time exist in the table blobio.brr_discover
+
+define command in_db_bdis as {
+	path:	"sbin/exists-brr_discover"
+};
+
+#  upsert a record into table blobio.brr_discover
+
+define command upsert_bdis as {
+	path:	"sbin/upsert-brr_discover"
+};
+
+run in_db_bdis(next_brr.blob)
+  when
+	on_network$exit_code == 0
+;
+
+run xdr3(
+	in_db_bdis$start_time,
+	next_brr$flow_seq::string,
+	"in_db_bdis",
+	in_db_bdis$pid::string,
+	in_db_bdis$exit_code <= 1 ? "OK" : "ERR",
+	next_brr.blob,
+	in_db_bdis$exit_code::string,
+	in_db_bdis$wall_duration_seconds,
+	in_db_bdis$user_seconds,
+	in_db_bdis$sys_seconds
+ ) when
+	in_db_bdis$exit_code is not null
+;
+
+run ERR4("in_db_bdis:", in_db_bdis$Stderr)
+  when
+  	in_db_bdis$Stderr != ""
+;
+
+run upsert_bdis(next_brr.blob, next_brr.start_time)
+  when
+  	in_db_bdis$exit_code == 1
+;
+
+run xdr4(
+	upsert_bdis$start_time,
+	next_brr$flow_seq::string,
+	"upsert_bdis",
+	upsert_bdis$pid::string,
+	upsert_bdis$exit_code <= 1 ? "OK" : "ERR",
+	next_brr.blob,
+	upsert_bdis$exit_code::string,
+	upsert_bdis$wall_duration_seconds,
+	upsert_bdis$user_seconds,
+	upsert_bdis$sys_seconds
+ ) when
+	upsert_bdis$exit_code is not null
+;
+
+run ERR5("upsert_bdis:", upsert_bdis$Stderr)
+  when
+  	upsert_bdis$Stderr != ""
+;
+
+run debug4("in_db_bdis:", in_db_bdis$Stderr)
+  when
+  	in_db_bdis$Stderr != ""
+;
+
+run debug5("upsert_bdis:", upsert_bdis$Stderr)
+  when
+  	upsert_bdis$Stderr != ""
+;

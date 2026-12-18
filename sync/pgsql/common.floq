@@ -1,0 +1,50 @@
+#
+#  Synopsis:
+#	Commands for both brr_blob_size.floq and brr_discover.floq
+#
+
+#
+#  write debug messages to /dev/tty
+#
+
+define commands (
+	debug1, debug2, debug3, debug4,
+	debug5, debug6, debug7
+  ) as {
+	path:	"/bin/dash",
+	args:	["-c", "echo $0 $1 $2 $3 >>/dev/tty" ]
+};
+
+#  write execution description records (xdr) to data/blobio.xdr
+
+define commands (
+	xdr1,
+	xdr2,
+	xdr3,
+	xdr4
+  ) as {
+  	path:   "sbin/append-xdr",
+	args:   ["data/blobio.xdr"]
+};
+
+#  write "ERROR: " messges to log/floq-<Dow>.log
+
+define commands (
+	ERR1,
+	ERR2,
+	ERR3,
+	ERR4,
+	ERR5
+  ) as {
+	path:	"sbin/floq-log-Dow",
+	args:	["ERROR:"]
+};
+
+define commands (
+	log1,
+	log2,
+	log3,
+	log4
+  ) as {
+	path:	"sbin/floq-log-Dow"
+};

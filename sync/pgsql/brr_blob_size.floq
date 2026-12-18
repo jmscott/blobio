@@ -1,0 +1,73 @@
+#
+#  Commands for table blobio.brr_blob_size
+#
+
+
+define command in_db_bbs as {
+	path:	"sbin/exists-brr_blob_size"
+};
+#  upsert a record into table blobio.brr_blob_size
+
+define command upsert_bbs as {
+	path:	"sbin/upsert-brr_blob_size"
+};
+
+run in_db_bbs(next_brr.blob)
+  when
+	on_network$exit_code == 0
+;
+
+run xdr1(
+	in_db_bbs$start_time,
+	next_brr$flow_seq::string,
+	"in_db_bbs",
+	in_db_bbs$pid::string,
+	in_db_bbs$exit_code <= 1 ? "OK" : "ERR",
+	next_brr.blob,
+	in_db_bbs$exit_code::string,
+	in_db_bbs$wall_duration_seconds,
+	in_db_bbs$user_seconds,
+	in_db_bbs$sys_seconds
+ ) when
+	in_db_bbs$exit_code is not null
+;
+
+run ERR1("in_db_bbs:", in_db_bbs$Stderr)
+  when
+  	in_db_bbs$Stderr != ""
+;
+
+run debug2("in_db_bbs:", in_db_bbs$Stderr)
+  when
+  	in_db_bbs$Stderr != ""
+;
+
+run upsert_bbs(next_brr.blob, next_brr.byte_count)
+  when
+  	in_db_bbs$exit_code == 1
+;
+
+run xdr2(
+	upsert_bbs$start_time,
+	next_brr$flow_seq::string,
+	"upsert_bbs",
+	upsert_bbs$pid::string,
+	upsert_bbs$exit_code <= 1 ? "OK" : "ERR",
+	next_brr.blob,
+	upsert_bbs$exit_code::string,
+	upsert_bbs$wall_duration_seconds,
+	upsert_bbs$user_seconds,
+	upsert_bbs$sys_seconds
+ ) when
+	upsert_bbs$exit_code is not null
+;
+
+run ERR3("upsert_bbs:", upsert_bbs$Stderr)
+  when
+  	upsert_bbs$Stderr != ""
+;
+
+run debug3("upsert_bbs:", upsert_bbs$Stderr)
+  when
+  	upsert_bbs$Stderr != ""
+;

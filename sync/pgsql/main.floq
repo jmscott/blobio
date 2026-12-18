@@ -1,0 +1,98 @@
+#!/usr/bin/env floq server
+
+#splice common.floq
+#splice brr.floq
+
+#
+#  fetch tuples that appear in spool/bio4d.brr
+#
+#  Note:
+#	The file spool/bio4d.brr MUST exists.  Need to add option -F
+#
+define command next_brr.blob_request_record as {
+	path:	"/opt/local/libexec/gnubin/tail",
+	args:	[ "--lines", "+1", "--follow", "spool/x.brr" ]
+};
+
+#  say "hello, world" into log file log/floq-log-Dow, when flow sequence == 1
+
+define command log_hello as {
+	path:	"sbin/floq-log-Dow",
+	args:	["hello, world"]
+};
+
+
+#  write flow sequence numbers to log/floq-<Dow>.log
+
+define command log_seq as {
+	path:	"sbin/floq-log-Dow",
+	args:	["flow seq:"]
+};
+
+define command my_blob as {
+	path:	"true"
+};
+
+define command on_network as {
+	path:		"true",
+	exit_code:	0
+};
+
+define shared kvcache blob_seen;
+
+flow next_brr();
+
+run my_blob()
+  when
+  	blob_seen$store(next_brr.blob, "ok") == false
+;
+
+run on_network()
+  when
+  	my_blob$exit_code == 0
+	and
+	(
+		next_brr.chat_history == "ok"
+		or
+		next_brr.chat_history == "ok,ok"
+		or
+		next_brr.chat_history == "ok,ok,ok"
+	)
+	and (
+		next_brr.verb == "get"
+		or
+		next_brr.verb == "put"
+		or
+		next_brr.verb == "give"
+		or
+		next_brr.verb == "take"
+		
+		#  verbs "wrap" and "roll" have size 0!
+	)
+;
+
+run log_hello()
+  when
+  	next_brr$flow_seq == 1
+	and
+	my_blob$exit_code == 0
+;
+
+run log_seq(next_brr$flow_seq::string)
+  when
+	next_brr$flow_seq % 100 == 0
+;
+
+
+run log1("good bye, cruel world")
+  when
+  	next_brr$flow_seq == 567600
+;
+
+#splice brr_blob_size.floq
+#splice brr_discover.floq
+
+run debug1("flow seq:", next_brr$flow_seq::string)
+  when
+  	next_brr$flow_seq % 100 == 0
+;

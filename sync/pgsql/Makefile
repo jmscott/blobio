@@ -44,9 +44,9 @@ dev-links dl:
 	test -e log || ln -s . log
 	test -e spool || ln -s . spool
 	test -e append-xdr || ln -s ../append-xdr .
-	test -e floq-log || ln -s ../floq-log .
+	test -e floq-log-Dow || ln -s ../floq-log-Dow .
 clean-dev-links cl:
-	rm --force etc lib run sbin log spool append-xdr floq-log
+	rm --force etc lib run sbin log spool append-xdr floq-log-Dow
 
 distclean:
 	test ! -d $(DIST_ROOT)/lib || (cd $(DIST_ROOT)/lib;  rm -f $(LIBs))
@@ -102,3 +102,14 @@ exists-brr_discover: exists-brr_discover.pgc
 		-L$(JMSCOTT_ROOT)/lib -ljmscott				\
 		-L$(PGLIB) -lecpg
 	rm exists-brr_discover.c
+
+blobio.floq.example:							\
+	main.floq							\
+	common.floq							\
+	brr.floq							\
+	brr_blob_size.floq						\
+	brr_discover.floq
+
+	./make-blobio-floq >blobio.floq.example
+
+

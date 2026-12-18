@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+#
+#  Synopsis:
+#	Assmble blobio.floq from various *.floq files
+#  Usage:
+#	make-blobio-floq >blobio.floq
+#
+
+PROG=$(basename $0)
+NOW=$(date)
+
+cat <<END
+#
+#  Generated at $PROG at $NOW
+#
+END
+
+sed								\
+	-e '/^#splice common.floq$/ {'				\
+	-e 'r common.floq'					\
+	-e 'd}'							\
+								\
+	-e '/^#splice brr.floq$/ {'				\
+	-e 'r brr.floq'						\
+	-e 'd}'							\
+								\
+	-e '/^#splice brr_blob_size.floq$/ {'			\
+	-e 'r brr_blob_size.floq'				\
+	-e 'd}'							\
+								\
+	-e '/^#splice brr_discover.floq$/ {'			\
+	-e 'r brr_discover.floq'				\
+	-e 'd}'							\
+								\
+	main.floq

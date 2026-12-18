@@ -25,6 +25,7 @@
 #)
 
 COMPILEs="
+	blobio.floq
 	exists-brr_blob_size
 	exists-brr_discover
 	jaccard
