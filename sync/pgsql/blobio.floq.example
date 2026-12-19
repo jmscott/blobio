@@ -1,7 +1,12 @@
 #
-#  Generated at make-blobio-floq at Fri Dec 18 12:25:01 CST 2026
+#  Generated at make-blobio-floq at Fri Dec 18 19:20:09 CST 2026
 #
 #!/usr/bin/env floq server
+
+#
+#  Synopsis:
+#	Commands for both brr_blob_size.floq and brr_discover.floq
+#
 
 #
 #  write debug messages to /dev/tty
@@ -172,7 +177,7 @@ run log_seq(next_brr$flow_seq::string)
 
 run log1("good bye, cruel world")
   when
-  	next_brr$flow_seq == 141920
+  	next_brr$flow_seq == 567600
 ;
 
 #

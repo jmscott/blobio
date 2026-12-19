@@ -16,7 +16,7 @@ LIBs := $(shell  (. ./$(MKMK) && echo $$LIBs))
 
 all: $(COMPILEs)
 clean:
-	rm -f $(COMPILEs)
+	rm --force $(COMPILEs)
 
 jaccard-tip: jaccard-tip.go
 	$(GOEXE) build jaccard-tip.go

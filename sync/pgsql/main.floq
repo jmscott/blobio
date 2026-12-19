@@ -11,7 +11,7 @@
 #
 define command next_brr.blob_request_record as {
 	path:	"/opt/local/libexec/gnubin/tail",
-	args:	[ "--lines", "+1", "--follow", "spool/x.brr" ]
+	args:	[ "--lines", "+1", "--follow", "spool/bio4d.brr" ]
 };
 
 #  say "hello, world" into log file log/floq-log-Dow, when flow sequence == 1
